@@ -5,8 +5,8 @@ from imgtools.commands.qr import qr
 from imgtools.commands.remove_bg import batch_remove_bg, remove_bg
 
 app = typer.Typer(
-    name="imgtools",
-    help="A collection of image utilities: background removal, QR generation, and more.",
+    name="tools-cli",
+    help="A collection of CLI utilities: background removal, QR generation, and more.",
     add_completion=False,
     no_args_is_help=True,
 )
@@ -18,8 +18,8 @@ app.command("qr")(qr)
 
 @app.command("version")
 def version() -> None:
-    """Print the imgtools version."""
-    typer.echo(f"imgtools {__version__}")
+    """Print the tools-cli version."""
+    typer.echo(f"tools-cli {__version__}")
 
 
 def main() -> None:

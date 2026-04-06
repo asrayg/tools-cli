@@ -3,7 +3,6 @@ from typing import Annotated
 
 import typer
 from PIL import Image
-from rembg import remove
 
 from imgtools.utils.console import error, info, success, verbose
 from imgtools.utils.image import (
@@ -26,6 +25,10 @@ BgChoice = Annotated[
 
 def _remove_background(input_path: Path, output_path: Path, bg: str, is_verbose: bool) -> None:
     """Core background removal logic. Isolated so the provider can be swapped later."""
+    # Lazy import — rembg pulls in onnxruntime/numpy which can be slow or break
+    # for unrelated commands like `qr`
+    from rembg import remove
+
     verbose(f"Loading {input_path}", is_verbose)
     img = Image.open(input_path).convert("RGBA")
 

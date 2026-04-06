@@ -1,17 +1,17 @@
-# imgtools
+# tools-cli
 
 A CLI toolkit for image utilities: background removal, QR code generation, and more.
 
 ## Install
 
 ```bash
-# Clone and install
+# Clone and install globally (works from any directory)
 git clone https://github.com/asrayg/tools-cli.git
 cd tools-cli
 pip install -e .
 ```
 
-This installs the `imgtools` command globally.
+This installs the `tools-cli` command globally — run it from anywhere.
 
 > **Note:** The first time you run `remove-bg`, rembg will download the U2Net model (~170 MB). Subsequent runs are instant.
 
@@ -21,39 +21,39 @@ This installs the `imgtools` command globally.
 
 ```bash
 # Transparent background (default)
-imgtools remove-bg --input photo.jpg --output clean.png
+tools-cli remove-bg --input photo.jpg --output clean.png
 
 # White background
-imgtools remove-bg -i photo.jpg -o clean.png --bg white
+tools-cli remove-bg -i photo.jpg -o clean.png --bg white
 
 # Overwrite existing output
-imgtools remove-bg -i photo.jpg -o clean.png --overwrite --verbose
+tools-cli remove-bg -i photo.jpg -o clean.png --overwrite --verbose
 ```
 
 ### Batch remove background
 
 ```bash
 # Process all images in a folder
-imgtools batch-remove-bg --folder ./photos
+tools-cli batch-remove-bg --folder ./photos
 
 # Custom output directory + white background
-imgtools batch-remove-bg -f ./photos -o ./cleaned --bg white --verbose
+tools-cli batch-remove-bg -f ./photos -o ./cleaned --bg white --verbose
 ```
 
 ### Generate QR code
 
 ```bash
 # Basic QR code
-imgtools qr --text "https://example.com" --output code.png
+tools-cli qr --text "https://example.com" --output code.png
 
 # Custom size and border
-imgtools qr -t "Hello, world!" -o hello.png --size 15 --border 2
+tools-cli qr -t "Hello, world!" -o hello.png --size 15 --border 2
 ```
 
 ### Version
 
 ```bash
-imgtools version
+tools-cli version
 ```
 
 ## Project structure
